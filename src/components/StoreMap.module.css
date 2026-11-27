@@ -10,7 +10,9 @@
 .svg {
   display: block;
   width: 100%;
-  max-height: 70svh;
+  /* Tall frame: as much of the screen as fits above the controls and the tab bar. */
+  height: calc(100svh - 380px);
+  min-height: 320px;
   cursor: grab;
   user-select: none;
 }

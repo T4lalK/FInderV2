@@ -115,8 +115,28 @@ export default function StoreMap({ entrance, stops, line }: StoreMapProps) {
   const projectBox = (b: Box): Box =>
     portrait ? { x: MAP_HEIGHT - b.y - b.h, y: b.x, w: b.h, h: b.w } : b;
 
-  const viewW = baseW / view.k;
-  const viewH = baseH / view.k;
+  // The view takes the frame's shape, so a tall frame is used fully: zoomed in, the map
+  // fills the whole frame instead of a thin landscape strip.
+  const [frame, setFrame] = useState({ w: baseW, h: baseH });
+  useEffect(() => {
+    const svg = svgRef.current;
+    if (!svg) {
+      return;
+    }
+    const observer = new ResizeObserver(() => {
+      const rect = svg.getBoundingClientRect();
+      if (rect.width > 0 && rect.height > 0) {
+        setFrame({ w: rect.width, h: rect.height });
+      }
+    });
+    observer.observe(svg);
+    return () => {
+      observer.disconnect();
+    };
+  }, []);
+  const fit = Math.max(baseW / frame.w, baseH / frame.h);
+  const viewW = (frame.w * fit) / view.k;
+  const viewH = (frame.h * fit) / view.k;
   const viewBox = [
     -PAD + view.fx * baseW - viewW / 2,
     -PAD + view.fy * baseH - viewH / 2,
