@@ -1,6 +1,6 @@
 import StoreMap from '../components/StoreMap';
 import { type Screen } from '../components/TabBar';
-import { ENTRANCE, PRODUCTS, sectionsFor } from '../data/storeData';
+import { PRODUCTS, sectionsFor } from '../data/storeData';
 import { type FinderData } from '../hooks/useFinderData';
 import styles from './Screens.module.css';
 
@@ -13,10 +13,10 @@ export default function MapScreen({ data, onNavigate }: MapScreenProps) {
   const pending = data.list.filter((item) => !item.done).map((item) => item.id);
   const wanted = sectionsFor(pending);
 
-  // No route yet: our own algorithm will give the stops and the line later.
+  // The map is a picture. Our own route algorithm will be shown on it later.
   return (
     <>
-      <StoreMap entrance={ENTRANCE} stops={[]} line={[]} />
+      <StoreMap />
 
       {pending.length === 0 ? (
         <p className={styles.empty}>
