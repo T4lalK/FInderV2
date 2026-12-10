@@ -1,8 +1,8 @@
+
 export interface Section {
   id: string;
   name: string;
-  x: number;
-  y: number;
+  accessNode: string[];
 }
 
 export interface Product {
@@ -19,10 +19,6 @@ export interface Store {
   available: boolean;
 }
 
-export interface Point {
-  x: number;
-  y: number;
-}
 
 export const STORES: Store[] = [
   {
@@ -47,42 +43,37 @@ export const STORES: Store[] = [
 
 export const DEFAULT_STORE_ID = 'ica-nara-strommen';
 
-// Where each section is on the floor plan (src/data/storeMap.ts), in floor tiles.
-// The point is in the aisle in front of the section, so the route can stop there.
-export const ENTRANCE: Point = { x: 113.5, y: 76.5 };
-export const CHECKOUT: Point = { x: 71.8, y: 70.3 };
 
 export const SECTIONS: Section[] = [
-  { id: 'mejeri', name: 'Mejeri', x: 40.9, y: 6.0 },
-  { id: 'frys', name: 'Djupfryst', x: 6.1, y: 28.9 },
-  { id: 'pasta', name: 'Pasta · Konserver', x: 20.7, y: 49.8 },
-  { id: 'kryddor', name: 'Kryddor · Olja', x: 47.2, y: 18.5 },
-  { id: 'hartbrod', name: 'Hårt bröd · Flingor', x: 53.8, y: 18.6 },
-  { id: 'kaffe', name: 'Kaffe · Te · Bakning', x: 53.8, y: 39.9 },
-  { id: 'taco', name: 'Taco', x: 77.5, y: 7.1 },
-  { id: 'picadeli', name: 'Picadeli', x: 67.7, y: 22.2 },
-  { id: 'ost', name: 'Ost · pålägg', x: 67.7, y: 31.2 },
-  { id: 'brod', name: 'Bröd', x: 67.7, y: 42.4 },
-  { id: 'pant', name: 'Pant', x: 85.1, y: 7.6 },
-  { id: 'frukt', name: 'Frukt & grönt', x: 101.8, y: 17.3 },
-  { id: 'potatis', name: 'Potatis & lök', x: 125.3, y: 17.4 },
-  { id: 'kott', name: 'Färskvaror · kött', x: 126.0, y: 31.0 },
-  { id: 'chark', name: 'Chark', x: 114.7, y: 32.0 },
-  { id: 'fika', name: 'Bröd & fika', x: 82.0, y: 41.0 },
-  { id: 'godis', name: 'Godis', x: 58.4, y: 49.9 },
-  { id: 'hygien', name: 'Barn · Hygien', x: 47.2, y: 39.8 },
-  { id: 'tvatt', name: 'Tvättmedel · Hushåll', x: 39.9, y: 39.8 },
-  { id: 'djurmat', name: 'Djurmat', x: 39.9, y: 18.7 },
-  { id: 'lask', name: 'Läsk', x: 60.2, y: 18.9 },
-  { id: 'vatten', name: 'Vatten', x: 60.2, y: 39.6 },
-  { id: 'snacks', name: 'Chips · Snacks', x: 60.2, y: 29.0 },
-  { id: 'kalldryck', name: 'Kall dryck', x: 58.4, y: 58.6 },
-  { id: 'kontor', name: 'Kontor · Ljus · Batterier', x: 37.9, y: 49.9 },
-  { id: 'vego', name: 'Vego', x: 97.4, y: 31.0 },
-  { id: 'fardigmat', name: 'Färdigmat', x: 114.0, y: 57.0 },
-  { id: 'blommor', name: 'Blommor', x: 108.0, y: 64.3 }
+  { id: 'mejeri', name: 'Mejeri', accessNode: ["aisleNode22x40y", "aisleNode17x40y", "aisleNode26x40y"] },
+  { id: 'frys', name: 'Djupfryst', accessNode: ["aisleNode6x29y", "aisleNode6x40y", "aisleNode6x19y"] },
+  { id: 'pasta', name: 'Pasta · Konserver', accessNode: ["aisleNode11x19y", "aisleNode6x19y", "aisleNode17x19y"] },
+  { id: 'kryddor', name: 'Kryddor · Olja', accessNode: ["aisleNode26x29y", "aisleNode26x40y"] },
+  { id: 'hartbrod', name: 'Hårt bröd · Flingor', accessNode: ["aisleNode29x29y", "aisleNode29x40y"] },
+  { id: 'kaffe', name: 'Kaffe · Te · Bakning', accessNode: ["aisleNode29x19y", "aisleNode29x29y"] },
+  { id: 'taco', name: 'Taco', accessNode: ["aisleNode42x40y", "aisleNode36x40y"] },
+  { id: 'picadeli', name: 'Picadeli', accessNode: ["aisleNode36x26y", "aisleNode36x40y"] },
+  { id: 'ost', name: 'Ost · pålägg', accessNode: ["aisleNode36x26y", "aisleNode36x40y", "aisleNode36x19y"] },
+  { id: 'brod', name: 'Bröd', accessNode: ["aisleNode36x26y", "aisleNode36x19y"] },
+  { id: 'pant', name: 'Pant', accessNode: ["aisleNode42x40y"] },
+  { id: 'frukt', name: 'Frukt & grönt', accessNode: ["aisleNode55x34y", "aisleNode42x34y", "aisleNode58x34y", "aisleNode50x28y"] },
+  { id: 'potatis', name: 'Potatis & lök', accessNode: ["aisleNode64x34y"] },
+  { id: 'kott', name: 'Färskvaror · kött', accessNode: ["aisleNode64x27y", "aisleNode64x34y", "aisleNode64x20y"] },
+  { id: 'chark', name: 'Chark', accessNode: ["aisleNode58x28y", "aisleNode58x34y", "aisleNode58x20y"] },
+  { id: 'fika', name: 'Bröd & fika', accessNode: ["aisleNode42x26y", "aisleNode42x19y"] },
+  { id: 'godis', name: 'Godis', accessNode: ["aisleNode32x19y", "aisleNode29x19y", "aisleNode29x15y"] },
+  { id: 'hygien', name: 'Barn · Hygien', accessNode: ["aisleNode26x19y", "aisleNode26x29y"] },
+  { id: 'tvatt', name: 'Tvättmedel · Hushåll', accessNode: ["aisleNode22x19y", "aisleNode22x29y"] },
+  { id: 'djurmat', name: 'Djurmat', accessNode: ["aisleNode22x29y", "aisleNode22x40y"] },
+  { id: 'lask', name: 'Läsk', accessNode: ["aisleNode32x29y", "aisleNode32x40y"] },
+  { id: 'vatten', name: 'Vatten', accessNode: ["aisleNode32x19y", "aisleNode32x29y"] },
+  { id: 'snacks', name: 'Chips · Snacks', accessNode: ["aisleNode32x29y", "aisleNode32x19y", "aisleNode32x40y"] },
+  { id: 'kalldryck', name: 'Kall dryck', accessNode: ["aisleNode29x15y"] },
+  { id: 'kontor', name: 'Kontor · Ljus · Batterier', accessNode: ["aisleNode22x19y", "aisleNode17x19y", "aisleNode26x19y"] },
+  { id: 'vego', name: 'Vego', accessNode: ["aisleNode50x28y"] },
+  { id: 'fardigmat', name: 'Färdigmat', accessNode: ["aisleNode58x12y", "aisleNode58x20y"] },
+  { id: 'blommor', name: 'Blommor', accessNode: ["aisleNode55x12y"] }
 ];
-
 // prettier-ignore
 export const PRODUCTS: Product[] = [
   { id: 'mjolk', name: 'Mjölk', section: 'mejeri', emoji: '🥛' },

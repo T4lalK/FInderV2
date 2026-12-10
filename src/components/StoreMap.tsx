@@ -8,6 +8,7 @@ import {
 import mapUrl from '../assets/storeMap.svg';
 import Icon from './Icon';
 import styles from './StoreMap.module.css';
+import { type ReactNode } from 'react';
 
 // The store map is a ready-made picture (src/assets/storeMap.svg). This component only
 // shows it and lets you zoom and move it; nothing of the map is drawn here.
@@ -36,7 +37,11 @@ function clampView(v: View): View {
   };
 }
 
-export default function StoreMap() {
+interface StoreMapProps {
+  children?: ReactNode;
+}
+
+export default function StoreMap({children}: StoreMapProps) {
   const [view, setView] = useState<View>(START);
   const [frame, setFrame] = useState({ w: IMAGE_W, h: IMAGE_H });
   const frameRef = useRef<HTMLDivElement>(null);
@@ -186,13 +191,16 @@ export default function StoreMap() {
           zoomAt(2, event.clientX, event.clientY);
         }}
       >
-        <img
+        <div className={styles.layer} style={{ left, top, width, height }}>
+          <img
           src={mapUrl}
           alt="Karta över ICA Nära Strömmen"
           className={styles.image}
           draggable={false}
-          style={{ left, top, width, height }}
         />
+        {children}
+        </div>
+        
       </div>
 
       <div className={styles.bar}>
@@ -243,3 +251,4 @@ export default function StoreMap() {
     </div>
   );
 }
+

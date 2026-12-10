@@ -3,7 +3,7 @@
 // count in the wall-walk video; names come from the signs seen in the videos.
 // Coordinates: x to the right, y downwards, top wall = 0.
 
-import { type Point } from './storeData';
+import { type Point } from './storeGraph';
 
 export type FixtureKind =
   | 'cold'
