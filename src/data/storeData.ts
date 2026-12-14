@@ -1,4 +1,3 @@
-
 export interface Section {
   id: string;
   name: string;
@@ -18,7 +17,6 @@ export interface Store {
   address: string;
   available: boolean;
 }
-
 
 export const STORES: Store[] = [
   {
@@ -43,36 +41,108 @@ export const STORES: Store[] = [
 
 export const DEFAULT_STORE_ID = 'ica-nara-strommen';
 
-
 export const SECTIONS: Section[] = [
-  { id: 'mejeri', name: 'Mejeri', accessNode: ["aisleNode22x40y", "aisleNode17x40y", "aisleNode26x40y"] },
-  { id: 'frys', name: 'Djupfryst', accessNode: ["aisleNode6x29y", "aisleNode6x40y", "aisleNode6x19y"] },
-  { id: 'pasta', name: 'Pasta · Konserver', accessNode: ["aisleNode11x19y", "aisleNode6x19y", "aisleNode17x19y"] },
-  { id: 'kryddor', name: 'Kryddor · Olja', accessNode: ["aisleNode26x29y", "aisleNode26x40y"] },
-  { id: 'hartbrod', name: 'Hårt bröd · Flingor', accessNode: ["aisleNode29x29y", "aisleNode29x40y"] },
-  { id: 'kaffe', name: 'Kaffe · Te · Bakning', accessNode: ["aisleNode29x19y", "aisleNode29x29y"] },
-  { id: 'taco', name: 'Taco', accessNode: ["aisleNode42x40y", "aisleNode36x40y"] },
-  { id: 'picadeli', name: 'Picadeli', accessNode: ["aisleNode36x26y", "aisleNode36x40y"] },
-  { id: 'ost', name: 'Ost · pålägg', accessNode: ["aisleNode36x26y", "aisleNode36x40y", "aisleNode36x19y"] },
-  { id: 'brod', name: 'Bröd', accessNode: ["aisleNode36x26y", "aisleNode36x19y"] },
-  { id: 'pant', name: 'Pant', accessNode: ["aisleNode42x40y"] },
-  { id: 'frukt', name: 'Frukt & grönt', accessNode: ["aisleNode55x34y", "aisleNode42x34y", "aisleNode58x34y", "aisleNode50x28y"] },
-  { id: 'potatis', name: 'Potatis & lök', accessNode: ["aisleNode64x34y"] },
-  { id: 'kott', name: 'Färskvaror · kött', accessNode: ["aisleNode64x27y", "aisleNode64x34y", "aisleNode64x20y"] },
-  { id: 'chark', name: 'Chark', accessNode: ["aisleNode58x28y", "aisleNode58x34y", "aisleNode58x20y"] },
-  { id: 'fika', name: 'Bröd & fika', accessNode: ["aisleNode42x26y", "aisleNode42x19y"] },
-  { id: 'godis', name: 'Godis', accessNode: ["aisleNode32x19y", "aisleNode29x19y", "aisleNode29x15y"] },
-  { id: 'hygien', name: 'Barn · Hygien', accessNode: ["aisleNode26x19y", "aisleNode26x29y"] },
-  { id: 'tvatt', name: 'Tvättmedel · Hushåll', accessNode: ["aisleNode22x19y", "aisleNode22x29y"] },
-  { id: 'djurmat', name: 'Djurmat', accessNode: ["aisleNode22x29y", "aisleNode22x40y"] },
-  { id: 'lask', name: 'Läsk', accessNode: ["aisleNode32x29y", "aisleNode32x40y"] },
-  { id: 'vatten', name: 'Vatten', accessNode: ["aisleNode32x19y", "aisleNode32x29y"] },
-  { id: 'snacks', name: 'Chips · Snacks', accessNode: ["aisleNode32x29y", "aisleNode32x19y", "aisleNode32x40y"] },
-  { id: 'kalldryck', name: 'Kall dryck', accessNode: ["aisleNode29x15y"] },
-  { id: 'kontor', name: 'Kontor · Ljus · Batterier', accessNode: ["aisleNode22x19y", "aisleNode17x19y", "aisleNode26x19y"] },
-  { id: 'vego', name: 'Vego', accessNode: ["aisleNode50x28y"] },
-  { id: 'fardigmat', name: 'Färdigmat', accessNode: ["aisleNode58x12y", "aisleNode58x20y"] },
-  { id: 'blommor', name: 'Blommor', accessNode: ["aisleNode55x12y"] }
+  {
+    id: 'mejeri',
+    name: 'Mejeri',
+    accessNode: ['aisleNode22x40y', 'aisleNode17x40y', 'aisleNode26x40y']
+  },
+  {
+    id: 'frys',
+    name: 'Djupfryst',
+    accessNode: ['aisleNode6x29y', 'aisleNode6x40y', 'aisleNode6x19y']
+  },
+  {
+    id: 'pasta',
+    name: 'Pasta · Konserver',
+    accessNode: ['aisleNode11x19y', 'aisleNode6x19y', 'aisleNode17x19y']
+  },
+  {
+    id: 'kryddor',
+    name: 'Kryddor · Olja',
+    accessNode: ['aisleNode26x29y', 'aisleNode26x40y']
+  },
+  {
+    id: 'hartbrod',
+    name: 'Hårt bröd · Flingor',
+    accessNode: ['aisleNode29x29y', 'aisleNode29x40y']
+  },
+  {
+    id: 'kaffe',
+    name: 'Kaffe · Te · Bakning',
+    accessNode: ['aisleNode29x19y', 'aisleNode29x29y']
+  },
+  { id: 'taco', name: 'Taco', accessNode: ['aisleNode42x40y', 'aisleNode36x40y'] },
+  {
+    id: 'picadeli',
+    name: 'Picadeli',
+    accessNode: ['aisleNode36x26y', 'aisleNode36x40y']
+  },
+  {
+    id: 'ost',
+    name: 'Ost · pålägg',
+    accessNode: ['aisleNode36x26y', 'aisleNode36x40y', 'aisleNode36x19y']
+  },
+  { id: 'brod', name: 'Bröd', accessNode: ['aisleNode36x26y', 'aisleNode36x19y'] },
+  { id: 'pant', name: 'Pant', accessNode: ['aisleNode42x40y'] },
+  {
+    id: 'frukt',
+    name: 'Frukt & grönt',
+    accessNode: [
+      'aisleNode55x34y',
+      'aisleNode42x34y',
+      'aisleNode58x34y',
+      'aisleNode50x28y'
+    ]
+  },
+  { id: 'potatis', name: 'Potatis & lök', accessNode: ['aisleNode64x34y'] },
+  {
+    id: 'kott',
+    name: 'Färskvaror · kött',
+    accessNode: ['aisleNode64x27y', 'aisleNode64x34y', 'aisleNode64x20y']
+  },
+  {
+    id: 'chark',
+    name: 'Chark',
+    accessNode: ['aisleNode58x28y', 'aisleNode58x34y', 'aisleNode58x20y']
+  },
+  { id: 'fika', name: 'Bröd & fika', accessNode: ['aisleNode42x26y', 'aisleNode42x19y'] },
+  {
+    id: 'godis',
+    name: 'Godis',
+    accessNode: ['aisleNode32x19y', 'aisleNode29x19y', 'aisleNode29x15y']
+  },
+  {
+    id: 'hygien',
+    name: 'Barn · Hygien',
+    accessNode: ['aisleNode26x19y', 'aisleNode26x29y']
+  },
+  {
+    id: 'tvatt',
+    name: 'Tvättmedel · Hushåll',
+    accessNode: ['aisleNode22x19y', 'aisleNode22x29y']
+  },
+  { id: 'djurmat', name: 'Djurmat', accessNode: ['aisleNode22x29y', 'aisleNode22x40y'] },
+  { id: 'lask', name: 'Läsk', accessNode: ['aisleNode32x29y', 'aisleNode32x40y'] },
+  { id: 'vatten', name: 'Vatten', accessNode: ['aisleNode32x19y', 'aisleNode32x29y'] },
+  {
+    id: 'snacks',
+    name: 'Chips · Snacks',
+    accessNode: ['aisleNode32x29y', 'aisleNode32x19y', 'aisleNode32x40y']
+  },
+  { id: 'kalldryck', name: 'Kall dryck', accessNode: ['aisleNode29x15y'] },
+  {
+    id: 'kontor',
+    name: 'Kontor · Ljus · Batterier',
+    accessNode: ['aisleNode22x19y', 'aisleNode17x19y', 'aisleNode26x19y']
+  },
+  { id: 'vego', name: 'Vego', accessNode: ['aisleNode50x28y'] },
+  {
+    id: 'fardigmat',
+    name: 'Färdigmat',
+    accessNode: ['aisleNode58x12y', 'aisleNode58x20y']
+  },
+  { id: 'blommor', name: 'Blommor', accessNode: ['aisleNode55x12y'] }
 ];
 // prettier-ignore
 export const PRODUCTS: Product[] = [

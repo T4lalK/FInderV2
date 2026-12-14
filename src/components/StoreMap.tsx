@@ -4,11 +4,11 @@ import {
   useRef,
   useState
 } from 'react';
+import { type ReactNode } from 'react';
 
 import mapUrl from '../assets/storeMap.svg';
 import Icon from './Icon';
 import styles from './StoreMap.module.css';
-import { type ReactNode } from 'react';
 
 // The store map is a ready-made picture (src/assets/storeMap.svg). This component only
 // shows it and lets you zoom and move it; nothing of the map is drawn here.
@@ -41,7 +41,7 @@ interface StoreMapProps {
   children?: ReactNode;
 }
 
-export default function StoreMap({children}: StoreMapProps) {
+export default function StoreMap({ children }: StoreMapProps) {
   const [view, setView] = useState<View>(START);
   const [frame, setFrame] = useState({ w: IMAGE_W, h: IMAGE_H });
   const frameRef = useRef<HTMLDivElement>(null);
@@ -193,14 +193,13 @@ export default function StoreMap({children}: StoreMapProps) {
       >
         <div className={styles.layer} style={{ left, top, width, height }}>
           <img
-          src={mapUrl}
-          alt="Karta över ICA Nära Strömmen"
-          className={styles.image}
-          draggable={false}
-        />
-        {children}
+            src={mapUrl}
+            alt="Karta över ICA Nära Strömmen"
+            className={styles.image}
+            draggable={false}
+          />
+          {children}
         </div>
-        
       </div>
 
       <div className={styles.bar}>
@@ -251,4 +250,3 @@ export default function StoreMap({children}: StoreMapProps) {
     </div>
   );
 }
-
