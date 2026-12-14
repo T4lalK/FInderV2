@@ -29,7 +29,7 @@ export default function DrawRoute({ path, stopNumber }: DrawRouteProps) {
       <polyline
         points={points.map((p) => `${String(p.x)},${String(p.y)}`).join(' ')}
         fill="none"
-        stroke="#e4572e"
+        stroke="#9a9a9a"
         strokeWidth={0.8}
         strokeLinecap="round"
         strokeLinejoin="round"
